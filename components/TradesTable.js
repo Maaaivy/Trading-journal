@@ -1,10 +1,10 @@
 const statusClass = { Win: "b-win", Loss: "b-loss", Breakeven: "b-be", Rug: "b-rug" };
 const typeClass = { "Setup validé": "b-setup", FOMO: "b-fomo", Revenge: "b-revenge" };
 
-const fmtEur = (v) =>
+const fmtUsd = (v) =>
   v === null
     ? "—"
-    : `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 })}€`;
+    : `${v >= 0 ? "+" : "−"}$${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 })}`;
 
 const fmtMc = (v) => {
   if (v === null) return "—";
@@ -50,9 +50,9 @@ export default function TradesTable({ trades }) {
               <td className="num" style={{ color: "var(--text-dim)" }}>
                 {fmtMc(t.mcEntry)} → {fmtMc(t.mcExit)}
               </td>
-              <td className="num">{t.size !== null ? `${t.size.toLocaleString("fr-FR")}€` : "—"}</td>
+              <td className="num">{t.size !== null ? `$${t.size.toLocaleString("fr-FR")}` : "—"}</td>
               <td className={`num ${t.pnl > 0 ? "pos" : t.pnl < 0 ? "neg" : "neutral"}`} style={{ fontWeight: 700 }}>
-                {fmtEur(t.pnl)}
+                {fmtUsd(t.pnl)}
               </td>
               <td>{t.status ? <span className={`badge ${statusClass[t.status]}`}>{t.status}</span> : "—"}</td>
               <td className="lesson-cell">{t.lesson || ""}</td>

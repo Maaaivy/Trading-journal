@@ -1,11 +1,12 @@
-import { fetchTrades, computeStats } from "../lib/notion";
+import { fetchTrades, computeStats, synthesizeLessons } from "../lib/notion";
 import { EquityCurve, EmotionBars, TypeBreakdown } from "../components/Charts";
 import TradesTable from "../components/TradesTable";
+import Lessons from "../components/Lessons";
 
 export const revalidate = 60;
 
-const fmtEur = (v) =>
-  `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 })}€`;
+const fmtUsd = (v) =>
+  `${v >= 0 ? "+" : "−"}$${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 })}`;
 
 function Kpi({ label, value, sub, tone = "neutral" }) {
   return (
@@ -52,6 +53,7 @@ export default async function Page() {
   }
 
   const stats = computeStats(trades);
+  const synth = synthesizeLessons(trades);
 
   return (
     <main className="wrap">
@@ -71,7 +73,7 @@ export default async function Page() {
           <div className="kpis" style={{ marginTop: 0 }}>
             <Kpi
               label="PnL total"
-              value={fmtEur(stats.totalPnl)}
+              value={fmtUsd(stats.totalPnl)}
               tone={stats.totalPnl >= 0 ? "pos" : "neg"}
               sub={`${stats.closedCount} trades clôturés`}
             />
@@ -90,7 +92,7 @@ export default async function Page() {
             <Kpi label="Trades loggés" value={stats.tradeCount} tone="neutral" sub="Total journal" />
             <div className="kpi tilt-box">
               <div className="k-label">Coût du tilt</div>
-              <div className="k-value">{fmtEur(stats.tiltCost)}</div>
+              <div className="k-value">{fmtUsd(stats.tiltCost)}</div>
               <div className="k-sub">
                 {stats.tiltCount} trade{stats.tiltCount > 1 ? "s" : ""} pris en émotion 4-5
               </div>
@@ -105,6 +107,9 @@ export default async function Page() {
             <TypeBreakdown byType={stats.byType} />
             <EmotionBars byEmotion={stats.byEmotion} />
           </div>
+
+          <div className="section-label">Leçons</div>
+          <Lessons synth={synth} />
 
           <div className="section-label">Trades</div>
           <TradesTable trades={trades} />

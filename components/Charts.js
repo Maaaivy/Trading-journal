@@ -1,7 +1,7 @@
 // Charts SVG faits main — zéro dépendance, rendu server-side.
 
-const fmtEur = (v) =>
-  `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 0 })}€`;
+const fmtUsd = (v) =>
+  `${v >= 0 ? "+" : "−"}$${Math.abs(v).toLocaleString("fr-FR", { maximumFractionDigits: 0 })}`;
 
 export function EquityCurve({ equity }) {
   const W = 560;
@@ -36,10 +36,10 @@ export function EquityCurve({ equity }) {
       <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Courbe de PnL cumulé">
         {/* zéro line */}
         <line x1={PAD.l} x2={W - PAD.r} y1={y(0)} y2={y(0)} stroke="var(--line)" strokeDasharray="3 4" />
-        <text x={PAD.l - 6} y={y(0) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">0€</text>
-        <text x={PAD.l - 6} y={y(max) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">{fmtEur(max)}</text>
+        <text x={PAD.l - 6} y={y(0) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">$0</text>
+        <text x={PAD.l - 6} y={y(max) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">{fmtUsd(max)}</text>
         {min < 0 && (
-          <text x={PAD.l - 6} y={y(min) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">{fmtEur(min)}</text>
+          <text x={PAD.l - 6} y={y(min) + 3} fontSize="9" fill="var(--text-faint)" textAnchor="end">{fmtUsd(min)}</text>
         )}
         <path d={area} fill={last >= 0 ? "rgba(51,255,133,0.07)" : "rgba(255,77,94,0.07)"} />
         <path d={path} fill="none" stroke={color} strokeWidth="1.6" />
@@ -87,7 +87,7 @@ export function EmotionBars({ byEmotion }) {
                   />
                 </div>
                 <span className={`num ${e.pnl > 0 ? "pos" : e.pnl < 0 ? "neg" : "neutral"}`}>
-                  {e.count > 0 ? fmtEur(e.pnl) : "—"}
+                  {e.count > 0 ? fmtUsd(e.pnl) : "—"}
                 </span>
                 <span className="num" style={{ color: "var(--text-dim)" }}>{e.count > 0 ? `×${e.count}` : ""}</span>
               </div>
@@ -120,7 +120,7 @@ export function TypeBreakdown({ byType }) {
               />
             </div>
             <span className={`num ${t.pnl > 0 ? "pos" : t.pnl < 0 ? "neg" : "neutral"}`}>
-              {t.count > 0 ? fmtEur(t.pnl) : "—"}
+              {t.count > 0 ? fmtUsd(t.pnl) : "—"}
             </span>
             <span className="num" style={{ color: "var(--text-dim)" }}>
               {t.winrate !== null ? `${t.winrate.toFixed(0)}% WR` : ""}

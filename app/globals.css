@@ -324,3 +324,54 @@ footer {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* ---------- Leçons ---------- */
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.theme-tag {
+  border: 1px solid var(--line);
+  background: var(--bg-raise);
+  padding: 3px 9px;
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.theme-tag b {
+  color: var(--phosphor);
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+.lesson-card {
+  border-left: 2px solid var(--line);
+  padding: 8px 0 8px 12px;
+  margin-bottom: 12px;
+}
+
+.lesson-card:last-child { margin-bottom: 0; }
+
+.lesson-loss { border-left-color: var(--red-dim); }
+.lesson-win { border-left-color: var(--phosphor-dim); }
+.lesson-tilt { border-left-color: var(--amber); }
+
+.lesson-text {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.lesson-token { color: var(--text-dim); font-weight: 700; }
